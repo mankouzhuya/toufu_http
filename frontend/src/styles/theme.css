@@ -1,0 +1,209 @@
+/* Dougan HTTP4 - Unified Theme Styles */
+
+/* ==================== CSS Variables ==================== */
+:root {
+  /* Primary Colors */
+  --primary-color: #409eff;
+  --primary-hover: #66b1ff;
+  --primary-active: #3a8ee6;
+  --primary-light: #ecf5ff;
+  
+  /* Status Colors */
+  --success-color: #67c23a;
+  --success-hover: #85ce61;
+  --warning-color: #e6a23c;
+  --danger-color: #f56c6c;
+  --danger-hover: #f78989;
+  --info-color: #909399;
+  
+  /* Text Colors */
+  --text-primary: #303133;
+  --text-regular: #606266;
+  --text-secondary: #909399;
+  --text-placeholder: #c0c4cc;
+  
+  /* Background Colors */
+  --bg-white: #ffffff;
+  --bg-page: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-hover: #f5f7fa;
+  --bg-active: #ecf5ff;
+  
+  /* Border Colors */
+  --border-base: #dcdfe6;
+  --border-light: #e4e7ed;
+  --border-lighter: #ebeef5;
+  --border-extra-light: #f2f6fc;
+  
+  /* Shadows */
+  --shadow-base: 0 2px 4px rgba(0, 0, 0, 0.12);
+  --shadow-light: 0 2px 12px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.15);
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  /* Font Sizes */
+  --font-xs: 12px;
+  --font-sm: 14px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 20px;
+  
+  /* Transitions */
+  --transition-fast: 0.15s ease;
+  --transition-base: 0.2s ease;
+  --transition-slow: 0.3s ease;
+}
+
+/* ==================== Dark Mode Variables ==================== */
+.dark {
+  --primary-color: #409eff;
+  --primary-hover: #66b1ff;
+  --primary-light: #1a3a5f;
+  
+  --text-primary: #e5eaf3;
+  --text-regular: #cfd3dc;
+  --text-secondary: #a3a6ad;
+  --text-placeholder: #8c9099;
+  
+  --bg-white: #1a1a1a;
+  --bg-page: #141414;
+  --bg-card: #252525;
+  --bg-hover: #2a2a2a;
+  --bg-active: #3a3a3a;
+  
+  --border-base: #4c4d4f;
+  --border-light: #414243;
+  --border-lighter: #363637;
+  
+  --shadow-base: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-light: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --shadow-hover: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* ==================== Global Styles ==================== */
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ==================== Card Component ==================== */
+.card {
+  background: var(--bg-card);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-base);
+  border: 1px solid var(--border-lighter);
+  transition: box-shadow var(--transition-base);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+/* ==================== Button Styles ==================== */
+.btn-primary {
+  background: var(--primary-color);
+  color: var(--bg-white);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: var(--font-md);
+  transition: all var(--transition-base);
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(64, 158, 255, 0.4);
+}
+
+.btn-primary:active {
+  background: var(--primary-active);
+  transform: translateY(0);
+}
+
+.btn-default {
+  background: var(--bg-white);
+  color: var(--text-regular);
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  border: 1px solid var(--border-base);
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+.btn-default:hover {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+  background: var(--primary-light);
+}
+
+/* ==================== Input Styles ==================== */
+.input-wrapper {
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+}
+
+.input-wrapper:focus-within {
+  box-shadow: 0 0 0 2px rgba(64, 158, 255, 0.2);
+}
+
+/* ==================== Link Styles ==================== */
+.link {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--primary-hover);
+}
+
+.link-current {
+  color: var(--text-primary);
+  font-weight: 500;
+  cursor: default;
+}
+
+/* ==================== Empty State ==================== */
+.empty-state {
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+/* ==================== Loading State ==================== */
+.loading-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-xl);
+  color: var(--text-secondary);
+}
+
+/* ==================== Responsive Utilities ==================== */
+@media (max-width: 768px) {
+  :root {
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --font-md: 14px;
+  }
+}
